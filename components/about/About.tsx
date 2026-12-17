@@ -34,6 +34,18 @@ const EDUCATION = [
 
 const SKILLS = [
   {
+    group: "AI and LLMs",
+    items: [
+      "OpenAI API",
+      "Structured Outputs",
+      "Tool calling",
+      "LLM agents",
+      "RAG",
+      "pgvector",
+      "Evaluation",
+    ],
+  },
+  {
     group: "Programming",
     items: ["Python", "Java", "C++", "JavaScript", "TypeScript", "SQL"],
   },
@@ -52,26 +64,44 @@ const SKILLS = [
     items: [
       "Application security",
       "SAST",
-      "Bandit",
       "OWASP",
       "CWE",
+      "STRIDE",
       "Secret detection",
       "Rate limiting",
     ],
   },
   {
     group: "Data",
-    items: ["Pandas", "NumPy", "Jupyter", "CatBoost", "scikit-learn", "Excel"],
+    items: [
+      "pandas",
+      "NumPy",
+      "scikit-learn",
+      "CatBoost",
+      "Jupyter",
+      "Power BI",
+    ],
   },
   {
     group: "Frontend",
-    items: ["React", "Vite", "Monaco Editor", "React Flow"],
+    items: ["React", "Vite", "Tailwind CSS", "Recharts", "React Flow"],
   },
   {
     group: "Infrastructure",
-    items: ["Docker", "Docker Compose", "Linux", "Azure", "Git", "GitHub"],
+    items: [
+      "Docker",
+      "Linux",
+      "Azure",
+      "GitHub Actions",
+      "n8n",
+      "CI/CD",
+      "Git",
+    ],
   },
-  { group: "Databases", items: ["PostgreSQL", "SQLite"] },
+  {
+    group: "Databases",
+    items: ["PostgreSQL", "SQLAlchemy", "Alembic", "SQLite"],
+  },
 ];
 
 const LANGUAGES = [
@@ -139,11 +169,12 @@ export default function About() {
             <div className="space-y-6 text-[clamp(1.15rem,1.6vw,1.45rem)] leading-relaxed text-paper/85">
               <p className="reveal-lines">
                 I&apos;m a Computer Science student in my sixth semester at the
-                University of Vienna, expecting to graduate in 2027. What
-                interests me most is how software is structured, shipped and
-                kept running: I build Python backends, split them into clear
-                modules, containerize them and deploy them to the cloud, and I
-                like wiring LLMs into pipelines where they do something useful.
+                University of Vienna. I build AI products end to end, and what
+                interests me most is where they break. So the model gets narrow
+                jobs: it finds, extracts and explains, while plain Python
+                validates its output, makes the decisions and measures whether
+                any of it actually works. Around that come the usual parts of
+                shipping software: APIs, databases, tests, CI and deployment.
               </p>
               <p className="reveal-lines">
                 This summer I interned in IT infrastructure at Boehringer

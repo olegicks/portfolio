@@ -1,9 +1,10 @@
 # Oleh Shynkaryk — Portfolio
 
 Personal portfolio of Oleh Shynkaryk, a Computer Science student at the University of Vienna
-focused on backend development, application security, data and applied AI. The site presents
-four end-to-end projects through animated, scroll-driven scenes, followed by experience,
-education, skills and contact details.
+who builds AI products end to end: LLM agents, RAG and evaluations on Python backends, with
+validation, tests and security from the start. The site presents four featured projects through
+animated, scroll-driven scenes, two smaller projects as cards, then experience, education, skills
+and contact details.
 
 ![Hero section with the shader background and the orbit scene](docs/screenshots/hero.jpg)
 
@@ -19,13 +20,19 @@ shows an orbiting system whose planets stand for the main areas of work. Each pr
 
 - **Hero.** Name, short introduction and an interactive orbit scene that grows in while the
   headline and introduction animate in.
-- **Selected work.** Four projects, each with a summary, technology stack, live demo and
-  source links. On desktop the panel pins while its scene plays, then releases so the page
-  scrolls normally in both directions.
-  - *AI AppSec Code Reviewer:* static analysis and LLM review with CWE and OWASP mapping.
+- **Selected work.** Four featured projects, each with a summary, measured key numbers,
+  technology stack, live demo and source links. On desktop the panel pins while its scene
+  plays, then releases so the page scrolls normally in both directions; on phones the scene
+  plays as it scrolls into view.
+  - *SignalForge AI:* daily LLM pipeline that scores news into stock signals and publishes an
+    honest walk-forward track record against a momentum baseline.
+  - *SpecCheck:* tool-calling agent that checks requirements against datasheets; a rule engine
+    decides and every result cites a verified quote.
+  - *AI AppSec Reviewer:* deterministic engines plus LLM triage, risk scoring and
+    ISO 27001 / IEC 62443 mapping.
   - *GitHub Project Analyst:* repository overview with a dependency graph of source files.
-  - *Car Price Predictor:* CatBoost model trained on 762,091 used-car listings.
-  - *CloudOps Dashboard:* FastAPI service in Docker on Azure with self-healing health checks.
+- **Also built.** Car Price Predictor (CatBoost, R² 0.90) and CloudOps Dashboard (self-healing
+  Docker on Azure) as compact cards.
 - **About.** Background, experience and education timelines, skills and languages.
 - **Contact.** Email, links and a downloadable CV.
 
@@ -54,6 +61,9 @@ simplifying any animation.
   fails to start, a static background is shown and the rest of the page works as usual.
 - **Work only where it is visible.** The hero scene stops rendering once it leaves the
   viewport; project timelines are built once and only ever play forward.
+- **Search and sharing.** Canonical URL, Open Graph and Twitter metadata, a social preview
+  image generated at build time (`app/opengraph-image.tsx`), `robots.txt`, `sitemap.xml` and
+  JSON-LD person data.
 - **Accessibility.** All motion respects `prefers-reduced-motion`, navigation is fully keyboard
   accessible with a skip link, and the hero stays readable without JavaScript.
 
@@ -76,7 +86,7 @@ public/
 docs/screenshots/         Images used in this README
 ```
 
-Project content (titles, summaries, stacks and links) lives in
+Project content (titles, summaries, key numbers, stacks and links) lives in
 [`components/projects/data.ts`](components/projects/data.ts); each scene is a self-contained
 component in [`components/projects/scenes`](components/projects/scenes) that exports its view
 and a GSAP timeline.

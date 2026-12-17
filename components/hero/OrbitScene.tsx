@@ -23,17 +23,17 @@ const ORBITS = [
     size: 0.1,
     label: "Security",
     phase: 2.1,
-    accent: true,
+    accent: false,
   },
   {
     r: 2.75,
     speed: 0.24,
     size: 0.085,
-    label: "Data",
+    label: "Evals",
     phase: 4.0,
     accent: false,
   },
-  { r: 3.45, speed: 0.17, size: 0.11, label: "AI", phase: 5.3, accent: false },
+  { r: 3.45, speed: 0.17, size: 0.11, label: "AI", phase: 5.3, accent: true },
 ];
 const BELT = { inner: 2.2, outer: 2.45, count: 1400 };
 

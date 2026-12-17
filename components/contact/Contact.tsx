@@ -62,9 +62,9 @@ export default function Contact() {
           Let&apos;s talk.
         </h2>
         <p className="reveal-lines mt-6 max-w-[46ch] text-lg leading-relaxed text-paper/75 md:text-xl">
-          I&apos;m looking for internships and student roles in Vienna, in
-          backend development, security, data or AI. Email is the quickest way
-          to reach me.
+          I&apos;m looking for internships and student roles in Vienna in AI
+          engineering, backend development or security. Email is the quickest
+          way to reach me.
         </p>
 
         <a

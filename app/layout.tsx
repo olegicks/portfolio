@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
+import { SITE_URL } from "@/lib/site";
 
 const display = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -16,19 +17,25 @@ const body = Instrument_Sans({
   display: "swap",
 });
 
+const title = "Oleh Shynkaryk | AI & Software Development";
 const description =
-  "Computer science student at the University of Vienna building ML apps, cloud tooling and security pipelines.";
+  "Computer science student in Vienna building AI products end to end: LLM agents, RAG, evaluations, Python backends and security.";
 
 export const metadata: Metadata = {
-  title: "Oleh Shynkaryk | Portfolio",
+  metadataBase: new URL(SITE_URL),
+  title,
   description,
   authors: [{ name: "Oleh Shynkaryk", url: "https://github.com/olegicks" }],
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    title: "Oleh Shynkaryk | Portfolio",
+    url: "/",
+    siteName: "Oleh Shynkaryk",
+    title,
     description,
     locale: "en_US",
   },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export const viewport: Viewport = {
