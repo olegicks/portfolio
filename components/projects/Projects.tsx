@@ -1,5 +1,6 @@
 import { projects } from "./data";
 import ProjectPanel from "./ProjectPanel";
+import MoreProjects from "./MoreProjects";
 
 export default function Projects() {
   return (
@@ -16,17 +17,20 @@ export default function Projects() {
           Selected work
         </h2>
         <p className="mt-5 max-w-[44ch] text-lg leading-relaxed text-paper/70">
-          Four projects, each built and deployed end to end, from the data and
-          the API to the interface.
+          AI products built and deployed end to end. Each one has a live demo,
+          tests, and a clear answer to where the model stops and the code takes
+          over.
         </p>
       </div>
 
-      {projects.map((project) => (
+      {projects.map((project, i) => (
         // The wrapper keeps the id stable around the pinned panel, for navigation
         <div key={project.slug} id={project.slug}>
-          <ProjectPanel project={project} />
+          <ProjectPanel project={project} index={i} total={projects.length} />
         </div>
       ))}
+
+      <MoreProjects />
     </section>
   );
 }

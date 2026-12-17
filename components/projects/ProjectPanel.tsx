@@ -11,7 +11,15 @@ import { scenes } from "./scenes";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-export default function ProjectPanel({ project }: { project: Project }) {
+export default function ProjectPanel({
+  project,
+  index,
+  total,
+}: {
+  project: Project;
+  index: number;
+  total: number;
+}) {
   const root = useRef<HTMLElement>(null);
   const scene = scenes[project.scene];
   const SceneView = scene.View;
@@ -31,6 +39,8 @@ export default function ProjectPanel({ project }: { project: Project }) {
       mm.add(
         {
           desktop: "(min-width: 1024px)",
+          // Without a condition that matches on small screens the callback would never run there
+          mobile: "(max-width: 1023.98px)",
           reduce: "(prefers-reduced-motion: reduce)",
         },
         (ctx) => {
@@ -152,24 +162,49 @@ export default function ProjectPanel({ project }: { project: Project }) {
     >
       <div className="mx-auto grid w-full max-w-[1400px] items-center gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
         <div>
-          <p className="pp-reveal text-sm text-signal">{project.kind}</p>
+          <p className="pp-reveal flex items-center gap-3 text-sm">
+            <span className="font-mono text-muted">
+              {String(index + 1).padStart(2, "0")} /{" "}
+              {String(total).padStart(2, "0")}
+            </span>
+            <span aria-hidden="true" className="h-px w-6 bg-contour/40" />
+            <span className="text-signal">{project.kind}</span>
+          </p>
           <h3
             id={`${project.slug}-title`}
             className="pp-reveal mt-3 font-display text-[clamp(2.1rem,4.2vw,4rem)] font-semibold leading-[0.95] tracking-[-0.035em]"
           >
             {project.title}
           </h3>
-          <p className="pp-reveal mt-6 max-w-[48ch] text-base leading-relaxed text-paper/75 md:text-lg">
+          <p className="pp-reveal mt-6 max-w-[52ch] text-base leading-relaxed text-paper/75 xl:text-[1.075rem]">
             {project.summary}
           </p>
+          {project.facts && (
+            <dl className="pp-reveal mt-6 grid max-w-[52ch] grid-cols-3 gap-4 border-t border-contour/15 pt-5">
+              {project.facts.map((f) => (
+                <div key={f.label}>
+                  <dt className="sr-only">{f.label}</dt>
+                  <dd className="font-display text-[clamp(1.15rem,1.7vw,1.6rem)] font-semibold leading-none tracking-[-0.02em] text-paper">
+                    {f.value}
+                  </dd>
+                  <dd
+                    aria-hidden="true"
+                    className="mt-1.5 text-xs leading-snug text-muted"
+                  >
+                    {f.label}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
           <ul
-            className="pp-reveal mt-6 flex flex-wrap gap-2"
+            className="pp-reveal mt-6 flex flex-wrap gap-1.5"
             aria-label="Technologies"
           >
             {project.stack.map((tech) => (
               <li
                 key={tech}
-                className="rounded-full border border-contour/25 px-3 py-1 text-sm text-muted"
+                className="rounded-full border border-contour/25 px-2.5 py-0.5 text-[13px] text-muted"
               >
                 {tech}
               </li>
@@ -183,6 +218,7 @@ export default function ProjectPanel({ project }: { project: Project }) {
               rel="noreferrer"
             >
               Open live demo
+              <span className="sr-only"> of {project.title}</span>
             </a>
             <a
               className="link-underline text-muted hover:text-paper"
@@ -191,6 +227,7 @@ export default function ProjectPanel({ project }: { project: Project }) {
               rel="noreferrer"
             >
               View source
+              <span className="sr-only"> of {project.title}</span>
             </a>
           </div>
         </div>

@@ -180,10 +180,10 @@ export default function Hero() {
 
           <div className="hero-meta mt-6 grid gap-8 md:mt-8 md:grid-cols-[minmax(0,48ch)_1fr] md:items-end">
             <p className="hero-lead text-base leading-relaxed text-paper/85 sm:text-lg md:text-xl">
-              Computer Science student in Vienna focused on backend development,
-              software engineering, application security, and data. Building
-              practical projects with Python, web technologies, AI, security
-              tooling, and data-driven applications.
+              Computer Science student in Vienna building AI products end to
+              end: LLM agents, RAG and evaluations on solid Python backends. I
+              care about where they break, so validation, tests and security
+              come first.
             </p>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-3 text-sm md:justify-end">
               <span className="hero-fade flex items-center gap-2.5 text-paper/75">
